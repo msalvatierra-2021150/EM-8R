@@ -1,0 +1,69 @@
+; EM-8R Assembly Program
+START:
+
+; 1. NOP
+NOP
+
+; 2. LDI
+LDI R0, #5
+
+; 3. LD
+LD R1, [0x20]
+
+; 4. ST
+ST R0, [0x21]
+
+; 5. MOV
+MOV R2, R0
+
+; 6. ADD
+ADD R0, R1
+
+; 7. SUB
+SUB R0, R1
+
+; 8. AND
+AND R0, R1
+
+; 9. OR
+OR R0, R1
+
+; 10. XOR
+XOR R0, R1
+
+; 11. CMP
+CMP R0, R1
+
+; 12. JMP
+JMP LOOP
+
+; 13. JZ
+JZ LOOP
+
+; 14. JNZ
+JNZ LOOP
+
+; 15. JC
+JC LOOP
+
+; 16. IN
+IN R0
+
+; 17. OUT
+OUT R0
+
+; 18. HLT
+HLT
+
+; 19. ADDI
+ADDI R0, #10
+
+; 20. CMPI
+CMPI R0, #5
+
+; 21. MATCHI
+MATCHI R0, #5
+
+LOOP:
+NOP
+HLT
