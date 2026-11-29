@@ -1,0 +1,28 @@
+EM-8R ASSEMBLER LISTING
+--------------------------------------------
+
+ADDRESS   ASSEMBLY INSTRUCTION        MACHINE CODE   
+--------------------------------------------
+00        NOP                         0000
+01        LDI R0, #5                  0805
+02        LD R1, [0x20]               1220
+03        ST R0, [0x21]               1821
+04        MOV R2, R0                  2400
+05        ADD R0, R1                  2880
+06        SUB R0, R1                  3080
+07        AND R0, R1                  3880
+08        OR R0, R1                   4080
+09        XOR R0, R1                  4880
+0A        CMP R0, R1                  5080
+0B        JMP LOOP                    5815
+0C        JZ LOOP                     6015
+0D        JNZ LOOP                    6815
+0E        JC LOOP                     7015
+0F        IN R0                       7800
+10        OUT R0                      8000
+11        HLT                         8800
+12        ADDI R0, #10                900A
+13        CMPI R0, #5                 9805
+14        MATCHI R0, #5               A005
+15        NOP                         0000
+16        HLT                         8800
