@@ -39,7 +39,7 @@
 
 set_global_assignment -name FAMILY "Cyclone IV E"
 set_global_assignment -name DEVICE EP4CE115F29C7
-set_global_assignment -name TOP_LEVEL_ENTITY register_file
+set_global_assignment -name TOP_LEVEL_ENTITY em8r_cpu
 set_global_assignment -name ORIGINAL_QUARTUS_VERSION 25.1STD.0
 set_global_assignment -name PROJECT_CREATION_TIME_DATE "12:59:44  OCTOBER 25, 2026"
 set_global_assignment -name LAST_QUARTUS_VERSION "25.1std.0 Lite Edition"
@@ -55,24 +55,53 @@ set_global_assignment -name EDA_GENERATE_FUNCTIONAL_NETLIST OFF -section_id eda_
 set_global_assignment -name EDA_GENERATE_FUNCTIONAL_NETLIST OFF -section_id eda_board_design_symbol
 set_global_assignment -name EDA_GENERATE_FUNCTIONAL_NETLIST OFF -section_id eda_board_design_signal_integrity
 set_global_assignment -name EDA_GENERATE_FUNCTIONAL_NETLIST OFF -section_id eda_board_design_boundary_scan
-set_global_assignment -name SYSTEMVERILOG_FILE tb/tb_alu.sv
-set_global_assignment -name SYSTEMVERILOG_FILE rtl/alu.sv
 set_global_assignment -name POWER_PRESET_COOLING_SOLUTION "23 MM HEAT SINK WITH 200 LFPM AIRFLOW"
 set_global_assignment -name POWER_BOARD_THERMAL_MODEL "NONE (CONSERVATIVE)"
-set_global_assignment -name COMMAND_MACRO_FILE sim/run_alu.do
 set_global_assignment -name EDA_TEST_BENCH_ENABLE_STATUS TEST_BENCH_MODE -section_id eda_simulation
 set_global_assignment -name EDA_NATIVELINK_SIMULATION_TEST_BENCH tb_alu -section_id eda_simulation
 set_global_assignment -name EDA_TEST_BENCH_NAME tb_alu -section_id eda_simulation
 set_global_assignment -name EDA_DESIGN_INSTANCE_NAME NA -section_id tb_alu
 set_global_assignment -name EDA_TEST_BENCH_MODULE_NAME tb_alu -section_id tb_alu
 set_global_assignment -name EDA_TEST_BENCH_FILE tb/tb_alu.sv -section_id tb_alu
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/branch_control.sv
+set_global_assignment -name SYSTEMVERILOG_FILE tb/tb_alu.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/alu.sv
+set_global_assignment -name COMMAND_MACRO_FILE sim/run_alu.do
 set_global_assignment -name SYSTEMVERILOG_FILE rtl/register_file.sv
-set_global_assignment -name PARTITION_NETLIST_TYPE SOURCE -section_id Top
-set_global_assignment -name PARTITION_FITTER_PRESERVATION_LEVEL PLACEMENT_AND_ROUTING -section_id Top
-set_global_assignment -name PARTITION_COLOR 16764057 -section_id Top
 set_global_assignment -name SYSTEMVERILOG_FILE tb/tb_register_file.sv
 set_global_assignment -name COMMAND_MACRO_FILE sim/run_register_file.do
-set_instance_assignment -name PARTITION_HIERARCHY root_partition -to | -section_id Top
 set_global_assignment -name SYSTEMVERILOG_FILE rtl/program_counter.sv
 set_global_assignment -name SYSTEMVERILOG_FILE tb/tb_program_counter.sv
 set_global_assignment -name COMMAND_MACRO_FILE sim/run_program_counter.do
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/instruction_memory.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/instruction_fetch.sv
+set_global_assignment -name SYSTEMVERILOG_FILE tb/tb_instruction_memory.sv
+set_global_assignment -name SYSTEMVERILOG_FILE tb/tb_instruction_fetch.sv
+set_global_assignment -name COMMAND_MACRO_FILE sim/run_instruction_fetch.do
+set_global_assignment -name COMMAND_MACRO_FILE sim/run_instruction_memory.do
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/instruction_decoder.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/em8r_isa_pkg.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/instruction_fetch_decode.sv
+set_global_assignment -name SYSTEMVERILOG_FILE tb/tb_instruction_decoder.sv
+set_global_assignment -name SYSTEMVERILOG_FILE tb/tb_instruction_fetch_decode.sv
+set_global_assignment -name COMMAND_MACRO_FILE sim/run_instruction_decoder.do
+set_global_assignment -name COMMAND_MACRO_FILE sim/run_instruction_fetch_decode.do
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/execution_datapath.sv
+set_global_assignment -name COMMAND_MACRO_FILE sim/run_execution_datapath.do
+set_global_assignment -name SYSTEMVERILOG_FILE tb/tb_execution_datapath.sv
+set_global_assignment -name SYSTEMVERILOG_FILE tb/status_register.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/status_register.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/execution_with_status.sv
+set_global_assignment -name SYSTEMVERILOG_FILE tb/tb_execution_with_status.sv
+set_global_assignment -name SYSTEMVERILOG_FILE tb/tb_status_register.sv
+set_global_assignment -name COMMAND_MACRO_FILE sim/run_status_register.do
+set_global_assignment -name COMMAND_MACRO_FILE sim/run_execution_with_status.do
+set_global_assignment -name SYSTEMVERILOG_FILE tb/tb_branch_control.sv
+set_global_assignment -name COMMAND_MACRO_FILE sim/run_branch_control.do
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/em8r_cpu.sv
+set_global_assignment -name SYSTEMVERILOG_FILE tb/tb_em8r_cpu.sv
+set_global_assignment -name PARTITION_NETLIST_TYPE SOURCE -section_id Top
+set_global_assignment -name PARTITION_FITTER_PRESERVATION_LEVEL PLACEMENT_AND_ROUTING -section_id Top
+set_global_assignment -name PARTITION_COLOR 16764057 -section_id Top
+set_global_assignment -name COMMAND_MACRO_FILE sim/run_em8r_cpu.do
+set_instance_assignment -name PARTITION_HIERARCHY root_partition -to | -section_id Top
