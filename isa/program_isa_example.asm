@@ -47,5 +47,7 @@ MATCHI R0, #5
 MOVI R3, #5
 ; 15       AB05
 
-
+LOOP:
+NOP
+HLT
 ; Remaining addresses default to NOP (0000).
