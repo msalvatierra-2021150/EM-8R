@@ -2,7 +2,7 @@
 // Purely combinational: no clock and no registers here.
 // Input a and b are unsigned 8-bit bit patterns.
 // Subtraction wraps to 8 bits; carry = 1 means NO borrow.
-// Zero flag = 1 when the result is zero or carry = 1
+// Zero flag = 1 when the result is zero
 
 module alu (
     input  logic [7:0] a,

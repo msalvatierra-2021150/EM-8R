@@ -19,7 +19,7 @@ module tb_instruction_fetch_decode;
     logic [1:0] writeback_sel;
     integer passed = 0;
 
-    instruction_fetch_decode #(.INIT_FILE("mem/program_isa.hex")) dut (
+    instruction_fetch_decode #(.INIT_FILE("mem/program_fetch_decode.hex")) dut (
         .clk(clk), .reset(reset), .load(load), .enable(enable),
         .jump_addr(jump_addr), .pc(pc), .instruction(instruction),
         .opcode(opcode), .rd_addr(rd_addr), .rs_addr(rs_addr),
@@ -112,7 +112,7 @@ module tb_instruction_fetch_decode;
         step("jump -> JNZ",           0,1,0,8'h0C, 8'h0C,16'hB003, 1,0,0,BR_NZ);
         step("load beats increment",  0,1,1,8'h0D, 8'h0D,16'h6D00, 1,1,1,BR_NONE);
         check_detail("OR ALU selector",ALU_OR,WB_ALU);
-        step("invalid opcode E",      0,1,0,8'h0E, 8'h0E,16'hE000, 0,0,0,BR_NONE);
+        step("invalid extended IN",      0,1,0,8'h0E, 8'h0E,16'hF101, 0,0,0,BR_NONE);
         step("invalid ADD payload",   0,1,0,8'h0F, 8'h0F,16'h3101, 0,0,0,BR_NONE);
         step("NOP",                   0,1,0,8'h10, 8'h10,16'h0000, 1,0,0,BR_NONE);
         step("jump to FE",            0,1,0,8'hFE, 8'hFE,16'h0000, 1,0,0,BR_NONE);

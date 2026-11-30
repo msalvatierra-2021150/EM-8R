@@ -84,8 +84,8 @@ module tb_instruction_decoder;
         expect_decode("Invalid JNZ fields",    16'hB103, 0,0,0, ALU_ADD,WB_ALU,BR_NONE);
         expect_decode("Invalid JC fields",     16'hC10C, 0,0,0, ALU_ADD,WB_ALU,BR_NONE);
         expect_decode("Invalid JNC fields",    16'hD10D, 0,0,0, ALU_ADD,WB_ALU,BR_NONE);
-        expect_decode("Reserved opcode E",     16'hE000, 0,0,0, ALU_ADD,WB_ALU,BR_NONE);
-        expect_decode("Reserved opcode F",     16'hF000, 0,0,0, ALU_ADD,WB_ALU,BR_NONE);
+        expect_decode("Invalid extended IN",   16'hF101, 0,0,0, ALU_ADD,WB_ALU,BR_NONE);
+        expect_decode("Invalid extended HLT",  16'hF301, 0,0,0, ALU_ADD,WB_ALU,BR_NONE);
 
         // Exhaustively test the 4 x 4 register selections for two R-type ops.
         for (int rd=0; rd<4; rd++) begin

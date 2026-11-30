@@ -183,7 +183,7 @@ module tb_execution_datapath;
 
         // Invalid words and branch instructions must not write registers/flags.
         issue_and_check("invalid ADD immediate", 16'h3101, 0,0,0, 8'h09, 0,8'h00, 0,3'b000);
-        issue_and_check("invalid opcode E", 16'hE400, 0,0,0, 8'h03, 0,8'h00, 0,3'b000);
+        issue_and_check("invalid extended encoding", 16'hF501, 0,0,0, 8'h03, 0,8'h00, 0,3'b000);
         issue_and_check("NOP preserves R0", 16'h0000, 1,0,0, 8'h09, 0,8'h00, 0,3'b000);
         issue_and_check("JMP decodes without writing", 16'h9002, 1,0,0, 8'h09, 0,8'h00, 0,3'b000);
         if (branch_type !== BR_ALWAYS || branch_addr !== 8'h02)

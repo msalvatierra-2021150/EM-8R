@@ -24,8 +24,17 @@ module em8r_cpu #(parameter INIT_FILE = "mem/program_isa.hex") (
     output logic  n_flag,
     output logic  pc_enable,
     output logic  pc_load,
-    output logic [7:0] pc_jump_addr
+    output logic [7:0] pc_jump_addr,
+    input logic [7:0] io_in,
+    output logic [7:0] io_out,
+    output logic halted
 );
+    logic halt_request, running;
+    assign running = execute_enable && !halted;
+    always_ff @(posedge clk) begin
+        if (reset) halted <= 1'b0;
+        else if (running && valid && halt_request) halted <= 1'b1;
+    end
     instruction_fetch #(.INIT_FILE(INIT_FILE)) u_fetch (
         .clk(clk),
         .reset(reset),
@@ -38,7 +47,7 @@ module em8r_cpu #(parameter INIT_FILE = "mem/program_isa.hex") (
     execution_with_status  u_execute (
         .clk(clk),
         .reset(reset),
-        .execute_enable(execute_enable),
+        .execute_enable(running),
         .instruction(instruction),
         .rd_addr(rd_addr),
         .rs_addr(rs_addr),
@@ -58,11 +67,12 @@ module em8r_cpu #(parameter INIT_FILE = "mem/program_isa.hex") (
         .branch_addr(branch_addr),
         .z_flag(z_flag),
         .c_flag(c_flag),
-        .n_flag(n_flag)
+        .n_flag(n_flag),
+        .io_in(io_in), .io_out(io_out), .halt_request(halt_request)
     );
     branch_control  u_branch (
         .reset(reset),
-        .execute_enable(execute_enable),
+        .execute_enable(running && !halt_request),
         .valid(valid),
         .branch_type(branch_type),
         .branch_addr(branch_addr),

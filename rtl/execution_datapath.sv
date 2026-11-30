@@ -28,7 +28,10 @@ module execution_datapath (
     output logic [2:0]  alu_op,
     output logic [1:0]  writeback_sel,
     output logic [2:0]  branch_type,
-    output logic [7:0]  branch_addr
+    output logic [7:0]  branch_addr,
+    input logic [7:0] io_in,
+    output logic [7:0] io_out,
+    output logic halt_request
 );
     import em8r_isa_pkg::*;
 
@@ -36,6 +39,24 @@ module execution_datapath (
     logic [7:0] immediate;
     logic       decode_reg_write;
     logic       decode_flag_write;
+
+    logic use_immediate, mem_write, io_write, input_select, match_result;
+    logic [7:0] memory_read_data;
+    logic commit;
+    assign commit = execute_enable && !reset && valid;
+    // RAM is intentionally not reset; software must store before loading.
+    data_memory u_data_memory (
+        .clk          (clk),
+        .write_enable (commit && mem_write),
+        .address      (immediate),
+        .data_in      (read_data_a),
+        .data_out     (memory_read_data)
+    );
+
+    always_ff @(posedge clk) begin
+        if (reset) io_out <= 8'h00;
+        else if (commit && io_write) io_out <= read_data_a;
+    end
 
     instruction_decoder u_decoder (
         .instruction   (instruction),
@@ -49,7 +70,9 @@ module execution_datapath (
         .flag_write    (decode_flag_write),
         .alu_op        (alu_op),
         .writeback_sel (writeback_sel),
-        .branch_type   (branch_type)
+        .branch_type   (branch_type),
+        .use_immediate(use_immediate), .mem_write(mem_write), .io_write(io_write),
+        .input_select(input_select), .match_result(match_result), .halt_request(halt_request)
     );
 
     // Only the selected instruction may modify architectural state.
@@ -72,7 +95,7 @@ module execution_datapath (
     // R-type ISA: operand A = old Rd; operand B = old Rs.
     alu u_alu (
         .a        (read_data_a),
-        .b        (read_data_b),
+        .b        (use_immediate ? immediate : read_data_b),
         .alu_op   (alu_op),
         .result   (alu_result),
         .zero     (alu_zero),
@@ -83,7 +106,8 @@ module execution_datapath (
     // Choose the value that will reach the one register-file write port.
     always_comb begin
         case (writeback_sel)
-            WB_ALU:  writeback_data = alu_result;
+            WB_ALU:  writeback_data = match_result ? {7'b0, alu_zero} : alu_result;
+            WB_EXT:  writeback_data = input_select ? io_in : memory_read_data;
             WB_RS:   writeback_data = read_data_b;
             WB_IMM:  writeback_data = immediate;
             default: writeback_data = 8'h00;

@@ -25,7 +25,10 @@ module execution_with_status (
 
     output logic        z_flag,
     output logic        c_flag,
-    output logic        n_flag
+    output logic        n_flag,
+    input logic [7:0] io_in,
+    output logic [7:0] io_out,
+    output logic halt_request
 );
     execution_datapath u_datapath (
         .clk           (clk),
@@ -47,7 +50,8 @@ module execution_with_status (
         .alu_op        (alu_op),
         .writeback_sel (writeback_sel),
         .branch_type   (branch_type),
-        .branch_addr   (branch_addr)
+        .branch_addr   (branch_addr),
+        .io_in(io_in), .io_out(io_out), .halt_request(halt_request)
     );
 
     // The datapath's flag_write is already gated by:

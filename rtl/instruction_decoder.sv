@@ -19,7 +19,8 @@ module instruction_decoder (
     output logic        flag_write,
     output logic [2:0]  alu_op,
     output logic [1:0]  writeback_sel,
-    output logic [2:0]  branch_type
+    output logic [2:0]  branch_type,
+    output logic use_immediate, mem_write, io_write, input_select, match_result, halt_request
 );
     import em8r_isa_pkg::*;
 
@@ -39,6 +40,12 @@ module instruction_decoder (
         writeback_sel = WB_ALU;
         branch_type   = BR_NONE;
 
+        use_immediate = 0;
+        mem_write = 0;
+        io_write = 0;
+        input_select = 0;
+        match_result = 0;
+        halt_request = 0;
         case (opcode)
             OP_NOP: begin
                 // For NOP, every unused bit must be zero.
@@ -98,7 +105,25 @@ module instruction_decoder (
                 end
             end
 
-            // E/F and any unknown opcode are invalid.
+            OP_EXT_E: begin
+                case (rs_addr)
+                    EXT_ADDI: begin valid=1; reg_write=1; flag_write=1; use_immediate=1; end
+                    EXT_CMPI: begin valid=1; flag_write=1; use_immediate=1; alu_op=ALU_SUB; end
+                    EXT_LD: begin valid=1; reg_write=1; writeback_sel=WB_EXT; end
+                    EXT_ST: begin valid=1; mem_write=1; end
+                    default: ;
+                endcase
+            end
+            OP_EXT_F: begin
+                case (rs_addr)
+                    EXT_MATCHI: begin valid=1; reg_write=1; use_immediate=1; alu_op=ALU_XOR; match_result=1; end
+                    EXT_IN: if (immediate == 0) begin valid=1; reg_write=1; writeback_sel=WB_EXT; input_select=1; end
+                    EXT_OUT: if (immediate == 0) begin valid=1; io_write=1; end
+                    EXT_HLT: if (rd_addr == 0 && immediate == 0) begin valid=1; halt_request=1; end
+                    default: ;
+                endcase
+            end
+            // Unknown opcode is invalid.
             default: ;
         endcase
     end

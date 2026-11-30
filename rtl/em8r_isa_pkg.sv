@@ -17,7 +17,10 @@ package em8r_isa_pkg;
     localparam logic [3:0] OP_JNZ  = 4'hB;
     localparam logic [3:0] OP_JC   = 4'hC;
     localparam logic [3:0] OP_JNC  = 4'hD;
-    // E and F are reserved/illegal.
+    localparam logic [3:0] OP_EXT_E = 4'hE, OP_EXT_F = 4'hF;
+    // Extended instructions use [9:8] as a subopcode.
+    localparam logic [1:0] EXT_ADDI=0, EXT_CMPI=1, EXT_LD=2, EXT_ST=3;
+    localparam logic [1:0] EXT_MATCHI=0, EXT_IN=1, EXT_OUT=2, EXT_HLT=3;
 
     // These MUST match existing rtl/alu.sv internal 3-bit selector codes.
     localparam logic [2:0] ALU_ADD = 3'b000;
@@ -30,6 +33,8 @@ package em8r_isa_pkg;
     localparam logic [1:0] WB_ALU = 2'b00;
     localparam logic [1:0] WB_RS  = 2'b01;
     localparam logic [1:0] WB_IMM = 2'b10;
+
+    localparam logic [1:0] WB_EXT = 2'b11; // memory or external input
 
     // Branch request type, NOT a branch decision. Requires saved CPU flags.
     localparam logic [2:0] BR_NONE   = 3'b000;
