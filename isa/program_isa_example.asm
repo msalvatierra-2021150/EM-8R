@@ -3,32 +3,49 @@
 ; The control unit is NOT connected yet, so branches in ROM won't execute.
 ; Address  Hex   Assembly / comment
 ; 00       1005
-MOVI R0, #0x05
-; 01       1403
-MOVI R1, #0x03
-; 02       3100
-ADD  R0, R1
-; 03       8100
-CMP  R0, R1
-; 04       A008
-JZ   0x08
-; 05       4100
+NOP
+ LDI R0, #5
+; 01      0805 
+LD R1, [0x20]
+; 02       1220
+ST R0, [0x21]
+; 03       1821
+MOV R2, R0
+; 04       2400
+ADD R0, R1
+; 05       2880
 SUB  R0, R1
-; 06       5100
+; 06       3080
 AND  R0, R1
-; 07       7100
-XOR  R0, R1
-; 08       9002
-JMP  0x02
-; 09       2800
-MOV  R2, R0
-; 0A       C00C
-JC   0x0C
-; 0B       D00D
-JNC  0x0D
-; 0C       B003
-JNZ  0x03
-; 0D       6D00
-OR   R3, R1
-; 0E, 0F contain deliberately invalid test patterns in the HEX image.
+; 07       3880
+OR R0, R1
+; 08       4080
+XOR R0, R1
+; 09       4880
+CMP R0, R1 
+; 0A       5080
+JMP LOOP 
+; 0B       5815
+JZ LOOP
+; 0C       6015
+JNZ LOOP 
+; 0D       6815
+JC LOOP
+; 0E       7015
+IN R0
+; 0F       7800
+OUT R0
+; 10       8000
+ HLT
+; 11       8800
+ADDI R0, #10
+; 12       900A
+CMPI R0, #5
+; 13       9805
+MATCHI R0, #5
+; 14       A005
+MOVI R3, #5
+; 15       AB05
+
+
 ; Remaining addresses default to NOP (0000).
