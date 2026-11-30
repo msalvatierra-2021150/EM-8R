@@ -20,7 +20,8 @@ OPCODES = {
     "HLT":    0x11,
     "ADDI":   0x12,
     "CMPI":   0x13,
-    "MATCHI": 0x14
+    "MATCHI": 0x14,
+    "MOVI":   0x15,
 }
 
 
@@ -38,6 +39,7 @@ FORMATS = {
     "OR": "R",
     "XOR": "R",
     "CMP": "R",
+    "MOVI": "R",
     "JMP": "J",
     "JZ": "J",
     "JNZ": "J",
