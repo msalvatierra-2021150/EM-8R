@@ -29,12 +29,15 @@ module tb_em8r_extended;
         check_state(9,0,1,0,0,0,3'b110,0);
         check_state(10,0,1,8'hA5,0,0,3'b110,0);
         check_state(11,0,1,8'hA5,0,8'hA5,3'b110,0);
-        check_state(11,0,1,8'hA5,0,8'hA5,3'b110,1);
-        check_state(11,0,1,8'hA5,0,8'hA5,3'b110,1);
+        check_state(12,0,1,8'hA5,3,8'hA5,3'b110,0); // MOVI
+        check_state(13,0,1,8'hA5,3,8'hA5,3'b001,0); // CMPI borrow
+        check_state(15,0,1,8'hA5,3,8'hA5,3'b001,0); // JNC taken
+        check_state(15,0,1,8'hA5,3,8'hA5,3'b001,1);
+        check_state(15,0,1,8'hA5,3,8'hA5,3'b001,1);
         @(negedge clk); execute_enable=0;
-        check_state(11,0,1,8'hA5,0,8'hA5,3'b110,1);
+        check_state(15,0,1,8'hA5,3,8'hA5,3'b001,1);
         @(negedge clk); execute_enable=1;
-        check_state(11,0,1,8'hA5,0,8'hA5,3'b110,1);
+        check_state(15,0,1,8'hA5,3,8'hA5,3'b001,1);
         @(negedge clk); reset=1;
         check_state(0,0,0,0,0,0,0,0);
         $display("ALL EXTENDED CPU CHECKS PASSED"); $finish;

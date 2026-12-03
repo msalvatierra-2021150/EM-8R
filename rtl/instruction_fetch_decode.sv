@@ -16,7 +16,7 @@ module instruction_fetch_decode #(
 
     output logic [7:0]  pc,
     output logic [15:0] instruction,
-    output logic [3:0]  opcode,
+    output logic [4:0]  opcode,
     output logic [1:0]  rd_addr,
     output logic [1:0]  rs_addr,
     output logic [7:0]  immediate,

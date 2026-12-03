@@ -11,7 +11,7 @@ module tb_instruction_fetch_decode;
     logic [7:0] jump_addr;
     logic [7:0] pc;
     logic [15:0] instruction;
-    logic [3:0] opcode;
+    logic [4:0] opcode;
     logic [1:0] rd_addr, rs_addr;
     logic [7:0] immediate, branch_addr;
     logic valid, reg_write, flag_write;
@@ -40,7 +40,7 @@ module tb_instruction_fetch_decode;
     );
         if ({pc, instruction, opcode, rd_addr, rs_addr, immediate, branch_addr,
              valid, reg_write, flag_write, branch_type} !==
-            {exp_pc, exp_word, exp_word[15:12], exp_word[11:10], exp_word[9:8],
+            {exp_pc, exp_word, exp_word[15:11], exp_word[10:9], exp_word[8:7],
              exp_word[7:0], exp_word[7:0],
              exp_valid, exp_regwr, exp_flagwr, exp_branch}) begin
             $display("FAIL: %s", label_text);
@@ -87,50 +87,50 @@ module tb_instruction_fetch_decode;
 
     initial begin
         reset=0; load=0; enable=0; jump_addr=0;
-        step("reset -> MOVI R0,#05",    1,0,0,8'h00, 8'h00,16'h1005, 1,1,0,BR_NONE);
+        step("reset -> MOVI R0,#05",    1,0,0,8'h00, 8'h00,16'hB005, 1,1,0,BR_NONE);
         check_detail("MOVI selects immediate", ALU_ADD,WB_IMM);
-        step("PC 01 -> MOVI R1,#03",   0,0,1,8'h00, 8'h01,16'h1403, 1,1,0,BR_NONE);
+        step("PC 01 -> MOVI R1,#03",   0,0,1,8'h00, 8'h01,16'hB203, 1,1,0,BR_NONE);
         check_detail("MOVI R1 selects immediate",ALU_ADD,WB_IMM);
-        step("PC 02 -> ADD R0,R1",     0,0,1,8'h00, 8'h02,16'h3100, 1,1,1,BR_NONE);
+        step("PC 02 -> ADD R0,R1",     0,0,1,8'h00, 8'h02,16'h2880, 1,1,1,BR_NONE);
         check_detail("ADD selects ALU result", ALU_ADD,WB_ALU);
-        step("PC 03 -> CMP R0,R1",     0,0,1,8'h00, 8'h03,16'h8100, 1,0,1,BR_NONE);
+        step("PC 03 -> CMP R0,R1",     0,0,1,8'h00, 8'h03,16'h5080, 1,0,1,BR_NONE);
         check_detail("CMP only updates flags",ALU_SUB,WB_ALU);
-        step("PC 04 -> JZ 08",         0,0,1,8'h00, 8'h04,16'hA008, 1,0,0,BR_Z);
-        step("JZ does not auto-jump",  0,0,0,8'hA5, 8'h04,16'hA008, 1,0,0,BR_Z);
-        step("external PC load -> SUB",0,1,0,8'h05, 8'h05,16'h4100, 1,1,1,BR_NONE);
+        step("PC 04 -> JZ 08",         0,0,1,8'h00, 8'h04,16'h6008, 1,0,0,BR_Z);
+        step("JZ does not auto-jump",  0,0,0,8'hA5, 8'h04,16'h6008, 1,0,0,BR_Z);
+        step("external PC load -> SUB",0,1,0,8'h05, 8'h05,16'h3080, 1,1,1,BR_NONE);
         check_detail("SUB ALU selector",ALU_SUB,WB_ALU);
-        step("jump -> AND",           0,1,0,8'h06, 8'h06,16'h5100, 1,1,1,BR_NONE);
+        step("jump -> AND",           0,1,0,8'h06, 8'h06,16'h3880, 1,1,1,BR_NONE);
         check_detail("AND ALU selector",ALU_AND,WB_ALU);
-        step("jump -> XOR",           0,1,0,8'h07, 8'h07,16'h7100, 1,1,1,BR_NONE);
+        step("jump -> XOR",           0,1,0,8'h07, 8'h07,16'h4880, 1,1,1,BR_NONE);
         check_detail("XOR ALU selector",ALU_XOR,WB_ALU);
-        step("jump -> JMP 02",        0,1,0,8'h08, 8'h08,16'h9002, 1,0,0,BR_ALWAYS);
-        step("JMP does not auto-jump", 0,0,0,8'h00, 8'h08,16'h9002, 1,0,0,BR_ALWAYS);
-        step("jump -> MOV R2,R0",     0,1,0,8'h09, 8'h09,16'h2800, 1,1,0,BR_NONE);
+        step("jump -> JMP 02",        0,1,0,8'h08, 8'h08,16'h5802, 1,0,0,BR_ALWAYS);
+        step("JMP does not auto-jump", 0,0,0,8'h00, 8'h08,16'h5802, 1,0,0,BR_ALWAYS);
+        step("jump -> MOV R2,R0",     0,1,0,8'h09, 8'h09,16'h2400, 1,1,0,BR_NONE);
         check_detail("MOV selects source register",ALU_ADD,WB_RS);
-        step("jump -> JC",            0,1,0,8'h0A, 8'h0A,16'hC00C, 1,0,0,BR_C);
-        step("jump -> JNC",           0,1,0,8'h0B, 8'h0B,16'hD00D, 1,0,0,BR_NC);
-        step("jump -> JNZ",           0,1,0,8'h0C, 8'h0C,16'hB003, 1,0,0,BR_NZ);
-        step("load beats increment",  0,1,1,8'h0D, 8'h0D,16'h6D00, 1,1,1,BR_NONE);
+        step("jump -> JC",            0,1,0,8'h0A, 8'h0A,16'h700C, 1,0,0,BR_C);
+        step("jump -> JNC",           0,1,0,8'h0B, 8'h0B,16'hA80D, 1,0,0,BR_NC);
+        step("jump -> JNZ",           0,1,0,8'h0C, 8'h0C,16'h6803, 1,0,0,BR_NZ);
+        step("load beats increment",  0,1,1,8'h0D, 8'h0D,16'h4680, 1,1,1,BR_NONE);
         check_detail("OR ALU selector",ALU_OR,WB_ALU);
-        step("invalid extended IN",      0,1,0,8'h0E, 8'h0E,16'hF101, 0,0,0,BR_NONE);
-        step("invalid ADD payload",   0,1,0,8'h0F, 8'h0F,16'h3101, 0,0,0,BR_NONE);
+        step("invalid IN payload",      0,1,0,8'h0E, 8'h0E,16'h7801, 0,0,0,BR_NONE);
+        step("invalid ADD payload",   0,1,0,8'h0F, 8'h0F,16'h2881, 0,0,0,BR_NONE);
         step("NOP",                   0,1,0,8'h10, 8'h10,16'h0000, 1,0,0,BR_NONE);
         step("jump to FE",            0,1,0,8'hFE, 8'hFE,16'h0000, 1,0,0,BR_NONE);
         step("increment FE to FF",    0,0,1,8'h00, 8'hFF,16'h0000, 1,0,0,BR_NONE);
-        step("wrap FF to 00",         0,0,1,8'h00, 8'h00,16'h1005, 1,1,0,BR_NONE);
-        step("reset wins over load",  1,1,1,8'h0A, 8'h00,16'h1005, 1,1,0,BR_NONE);
-        step("load 05 before sync reset",0,1,0,8'h05,8'h05,16'h4100,1,1,1,BR_NONE);
+        step("wrap FF to 00",         0,0,1,8'h00, 8'h00,16'hB005, 1,1,0,BR_NONE);
+        step("reset wins over load",  1,1,1,8'h0A, 8'h00,16'hB005, 1,1,0,BR_NONE);
+        step("load 05 before sync reset",0,1,0,8'h05,8'h05,16'h3080,1,1,1,BR_NONE);
 
         @(negedge clk);
         reset = 1'b1;
         load = 1'b0;
         enable = 1'b0;
         #1;
-        check_state("synchronous reset not immediate",8'h05,16'h4100,1,1,1,BR_NONE);
+        check_state("synchronous reset not immediate",8'h05,16'h3080,1,1,1,BR_NONE);
         @(posedge clk);
         #1;
-        check_state("synchronous reset at edge",8'h00,16'h1005,1,1,0,BR_NONE);
-        step("resume increment",0,0,1,8'h00,8'h01,16'h1403,1,1,0,BR_NONE);
+        check_state("synchronous reset at edge",8'h00,16'hB005,1,1,0,BR_NONE);
+        step("resume increment",0,0,1,8'h00,8'h01,16'hB203,1,1,0,BR_NONE);
 
         $display("ALL %0d INSTRUCTION FETCH+DECODE CHECKS PASSED",passed);
         $finish;

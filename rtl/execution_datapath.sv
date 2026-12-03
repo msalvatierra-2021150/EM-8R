@@ -35,7 +35,7 @@ module execution_datapath (
 );
     import em8r_isa_pkg::*;
 
-    logic [3:0] opcode;
+    logic [4:0] opcode;
     logic [7:0] immediate;
     logic       decode_reg_write;
     logic       decode_flag_write;

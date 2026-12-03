@@ -63,6 +63,13 @@ set_global_assignment -name EDA_TEST_BENCH_NAME tb_alu -section_id eda_simulatio
 set_global_assignment -name EDA_DESIGN_INSTANCE_NAME NA -section_id tb_alu
 set_global_assignment -name EDA_TEST_BENCH_MODULE_NAME tb_alu -section_id tb_alu
 set_global_assignment -name EDA_TEST_BENCH_FILE tb/tb_alu.sv -section_id tb_alu
+set_global_assignment -name PARTITION_NETLIST_TYPE SOURCE -section_id Top
+set_global_assignment -name PARTITION_FITTER_PRESERVATION_LEVEL PLACEMENT_AND_ROUTING -section_id Top
+set_global_assignment -name PARTITION_COLOR 16764057 -section_id Top
+set_instance_assignment -name PARTITION_HIERARCHY root_partition -to | -section_id Top
+set_global_assignment -name COMMAND_MACRO_FILE sim/run_assembly.do
+set_global_assignment -name SYSTEMVERILOG_FILE tb/tb_assembly.sv
+set_global_assignment -name COMMAND_MACRO_FILE sim/run_instruction_datapath.do
 set_global_assignment -name SYSTEMVERILOG_FILE rtl/branch_control.sv
 set_global_assignment -name SYSTEMVERILOG_FILE tb/tb_alu.sv
 set_global_assignment -name SYSTEMVERILOG_FILE rtl/alu.sv
@@ -102,10 +109,6 @@ set_global_assignment -name SYSTEMVERILOG_FILE rtl/em8r_cpu.sv
 set_global_assignment -name SYSTEMVERILOG_FILE tb/tb_em8r_cpu.sv
 set_global_assignment -name COMMAND_MACRO_FILE sim/run_em8r_cpu.do
 set_global_assignment -name SYSTEMVERILOG_FILE tb/tb_instruction_datapath.sv
-set_global_assignment -name PARTITION_NETLIST_TYPE SOURCE -section_id Top
-set_global_assignment -name PARTITION_FITTER_PRESERVATION_LEVEL PLACEMENT_AND_ROUTING -section_id Top
-set_global_assignment -name PARTITION_COLOR 16764057 -section_id Top
 set_global_assignment -name SYSTEMVERILOG_FILE tb/tb_em8r_extended.sv
-set_instance_assignment -name PARTITION_HIERARCHY root_partition -to | -section_id Top
 set_global_assignment -name COMMAND_MACRO_FILE sim/run_em8r_extended.do
 set_global_assignment -name SYSTEMVERILOG_FILE rtl/data_memory.sv

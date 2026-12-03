@@ -21,7 +21,8 @@ OPCODES = {
     "ADDI":   0x12,
     "CMPI":   0x13,
     "MATCHI": 0x14,
-    "MOVI":   0x15,
+    "JNC":    0x15,
+    "MOVI":   0x16,
 }
 
 
@@ -39,11 +40,12 @@ FORMATS = {
     "OR": "R",
     "XOR": "R",
     "CMP": "R",
-    "MOVI": "R",
+    "MOVI": "I",
     "JMP": "J",
     "JZ": "J",
     "JNZ": "J",
     "JC": "J",
+    "JNC": "J",
     "IN": "P",
     "OUT": "P",
     "HLT": "N",
@@ -63,8 +65,8 @@ REGISTERS = {
 }
 
 
-print("EM-8R ASSEMBLER IS RUNNING!")
-
+import argparse
+import re
 from pathlib import Path
 
 
@@ -73,23 +75,16 @@ from pathlib import Path
 
 def read_assembly(filename):
 
-    instructions = []
-
     file_path = Path(__file__).parent / filename
+    return parse_source(file_path.read_text(encoding="utf-8-sig"))
 
-    with open(file_path, "r") as file:
 
-        for line_number, line in enumerate(file, start=1):
-
-            # Este sirve para remover espacios en blanco
-            line = line.split(";")[0].strip()
-
-            # Ignora lineas vacias
-            if not line:
-                continue
-
+def parse_source(source):
+    instructions = []
+    for line_number, line in enumerate(source.splitlines(), start=1):
+        line = line.split(";", 1)[0].strip()
+        if line:
             instructions.append((line_number, line))
-
     return instructions
 
 
@@ -108,6 +103,11 @@ def pass_one(instructions):
             label, remaining = line.split(":", 1)
 
             label = label.strip().upper()
+
+            if not re.fullmatch(r"[A-Z_][A-Z_0-9]*", label):
+                raise ValueError(f"Line {line_number}: Invalid label {label}")
+            if address >= 256:
+                raise ValueError(f"Line {line_number}: Label outside ROM")
 
             if label in symbol_table:
                 raise ValueError(
@@ -195,9 +195,9 @@ def parse_jump_target(value, symbol_table):
     value = value.strip().upper()
 
     if value in symbol_table:
-        return symbol_table[value]
-
-    target = parse_number(value)
+        target = symbol_table[value]
+    else:
+        target = parse_number(value)
 
     if target < 0 or target > 255:
         raise ValueError(f"Jump target out of range: {target}")
@@ -212,6 +212,9 @@ def parse_jump_target(value, symbol_table):
 def encode_instruction(line, symbol_table):
 
     parts = line.strip().split(None, 1)
+
+    if not parts:
+        raise ValueError("Empty instruction")
 
     mnemonic = parts[0].upper()
 
@@ -356,42 +359,41 @@ def pass_two(instruction_list, symbol_table):
 
 
 
-# Pass 2: Write machine code to fil
+# ROM output: 256 words, one 16-bit hexadecimal word per line.
+def assemble(source):
+    symbols, instructions = pass_one(parse_source(source))
+    words = [code for _, _, _, code in pass_two(instructions, symbols)]
+    return words + [0] * (256 - len(words))
+
+
+def main():
+    parser = argparse.ArgumentParser(description="EM-8R 5-bit opcode assembler")
+    parser.add_argument("source", nargs="?", type=Path,
+                        default=Path(__file__).resolve().with_name("program_user.asm"))
+    parser.add_argument("output", nargs="?", type=Path,
+                        default=Path(__file__).resolve().parent.parent / "mem" / "program_user.hex",
+                        help="256-word .hex output (default: mem/program_user.hex)")
+    args = parser.parse_args()
+    try:
+        source = args.source.read_text(encoding="utf-8-sig")
+        symbols, instructions = pass_one(parse_source(source))
+        machine_codes = pass_two(instructions, symbols)
+        print("EM-8R ASSEMBLER LISTING")
+        print("ADDRESS   ASSEMBLY INSTRUCTION        MACHINE CODE")
+        print("--------------------------------------------------")
+        for address, line_number, instruction, code in machine_codes:
+            print(f"{address:02X}        {instruction:<28}{code:04X}")
+        words = [code for _, _, _, code in machine_codes]
+        words += [0] * (256 - len(words))
+        if args.output.resolve() == args.source.resolve():
+            raise ValueError("Output must not overwrite the assembly source")
+        args.output.parent.mkdir(parents=True, exist_ok=True)
+        args.output.write_text("".join(f"{word:04X}\n" for word in words),
+                               encoding="ascii")
+        print(f"Wrote {len(words)} words to {args.output}")
+    except (ValueError, OSError) as error:
+        parser.exit(1, f"Assembler error: {error}\n")
 
 
 if __name__ == "__main__":
-
-    print("\nEM-8R ASSEMBLER")
-    print("-------------------------")
-
-    source = read_assembly("program.asm")
-
-    print("\nSTEP 1: Assembly file loaded")
-
-    symbols, instructions = pass_one(source)
-
-    print("\nPASS 1: SYMBOL TABLE")
-    print(symbols)
-
-    print("\nPASS 1: INSTRUCTION LIST")
-
-    for address, line_number, instruction in instructions:
-
-        print(f"{address:02X} : {instruction}")
-
-    # Execute Pass 2
-
-    machine_codes = pass_two(
-        instructions,
-        symbols
-    )
-
-    print("\nPASS 2: MACHINE CODE")
-
-    for address, line_number, instruction, code in machine_codes:
-
-        print(
-            f"{address:02X} : {instruction:<20} {code:04X}"
-        )
-
-    input("\nPress ENTER to close...")
+    main()

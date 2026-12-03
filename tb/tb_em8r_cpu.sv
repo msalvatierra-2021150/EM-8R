@@ -8,7 +8,8 @@ module tb_em8r_cpu;
     em8r_cpu dut (.clk(clk), .reset(reset), .execute_enable(execute_enable),
         .pc(pc), .instruction(instruction), .z_flag(z_flag), .c_flag(c_flag), .n_flag(n_flag),
         .pc_load(pc_load), .pc_enable(pc_enable), .pc_jump_addr(pc_jump_addr),
-        .valid(valid), .reg_write(reg_write), .flag_write(flag_write));
+        .valid(valid), .reg_write(reg_write), .flag_write(flag_write),
+        .io_in(8'h00), .io_out(), .halted());
     always #5 clk=~clk;
     integer checks=0;
     task automatic step_check(input logic [7:0] exp_pc,r0,r1,r2,r3,

@@ -1,13 +1,24 @@
+
 # EM-8R Execution Datapath -- Interactive Questa GUI script
-# Run from your project root, e.g.:
-#   cd C:/FPGA/alu_cpu
-#   do sim/run_execution_datapath.do
+# Run from your project root:
+# cd C:/FPGA/alu_cpu
+# do sim/run_execution_datapath.do
 
 if {![file isdirectory work]} { vlib work }
 vmap work work
 
-# Package FIRST. Existing modules use the interfaces from previous stages.
-vlog -sv rtl/em8r_isa_pkg.sv rtl/instruction_decoder.sv rtl/register_file.sv rtl/alu.sv rtl/execution_datapath.sv tb/tb_execution_datapath.sv
+# Compile package first, followed by hardware modules
+vlog -sv rtl/em8r_isa_pkg.sv
+vlog -sv rtl/instruction_decoder.sv
+vlog -sv rtl/register_file.sv
+vlog -sv rtl/alu.sv
+vlog -sv rtl/data_memory.sv
+vlog -sv rtl/execution_datapath.sv
+
+# Compile testbench
+vlog -sv tb/tb_execution_datapath.sv
+
+# Start simulation
 vsim -voptargs=+acc work.tb_execution_datapath
 
 view wave
@@ -32,4 +43,5 @@ add wave -radix hex sim:/tb_execution_datapath/branch_addr
 
 run -all
 wave zoom full
+
 # Deliberately no 'quit' so GUI and waveforms remain open.

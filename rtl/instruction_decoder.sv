@@ -8,7 +8,7 @@
 module instruction_decoder (
     input  logic [15:0] instruction,
 
-    output logic [3:0]  opcode,
+    output logic [4:0]  opcode,
     output logic [1:0]  rd_addr,
     output logic [1:0]  rs_addr,
     output logic [7:0]  immediate,
@@ -25,9 +25,9 @@ module instruction_decoder (
     import em8r_isa_pkg::*;
 
     // Fixed bit positions in EVERY 16-bit instruction.
-    assign opcode      = instruction[15:12];
-    assign rd_addr     = instruction[11:10];
-    assign rs_addr     = instruction[9:8];
+    assign opcode      = instruction[15:11];
+    assign rd_addr     = instruction[10:9];
+    assign rs_addr     = instruction[8:7];
     assign immediate   = instruction[7:0];
     assign branch_addr = instruction[7:0];
 
@@ -49,22 +49,21 @@ module instruction_decoder (
         case (opcode)
             OP_NOP: begin
                 // For NOP, every unused bit must be zero.
-                if (instruction[11:0] == 12'h000)
+                if (instruction[10:0] == 11'h000)
                     valid = 1'b1;
             end
 
-            OP_MOVI: begin
-                // MOVI Rd, #imm8: Rs bits are unused and must be zero.
-                if (instruction[9:8] == 2'b00) begin
-                    valid         = 1'b1;
-                    reg_write     = 1'b1;
-                    writeback_sel = WB_IMM;
-                end
-            end
-
+				OP_LDI, OP_MOVI: begin
+					 if (instruction[8] == 1'b0) begin
+						  valid         = 1'b1;
+						  reg_write     = 1'b1;
+						  writeback_sel = WB_IMM;
+					 end
+				end
+				
             OP_MOV: begin
                 // MOV Rd, Rs: 8-bit immediate is unused.
-                if (instruction[7:0] == 8'h00) begin
+                if (instruction[6:0] == 7'h00) begin
                     valid         = 1'b1;
                     reg_write     = 1'b1;
                     writeback_sel = WB_RS;
@@ -73,7 +72,7 @@ module instruction_decoder (
 
             OP_ADD, OP_SUB, OP_AND, OP_OR, OP_XOR, OP_CMP: begin
                 // Register-register ALU operations: imm8 must be zero.
-                if (instruction[7:0] == 8'h00) begin
+                if (instruction[6:0] == 7'h00) begin
                     valid      = 1'b1;
                     reg_write  = (opcode != OP_CMP);
                     flag_write = 1'b1;
@@ -92,7 +91,7 @@ module instruction_decoder (
 
             OP_JMP, OP_JZ, OP_JNZ, OP_JC, OP_JNC: begin
                 // Absolute 8-bit target; Rd/Rs bits must be zero.
-                if (instruction[11:8] == 4'h0) begin
+                if (instruction[10:8] == 3'h0) begin
                     valid = 1'b1;
                     case (opcode)
                         OP_JMP: branch_type = BR_ALWAYS;
@@ -105,24 +104,72 @@ module instruction_decoder (
                 end
             end
 
-            OP_EXT_E: begin
-                case (rs_addr)
-                    EXT_ADDI: begin valid=1; reg_write=1; flag_write=1; use_immediate=1; end
-                    EXT_CMPI: begin valid=1; flag_write=1; use_immediate=1; alu_op=ALU_SUB; end
-                    EXT_LD: begin valid=1; reg_write=1; writeback_sel=WB_EXT; end
-                    EXT_ST: begin valid=1; mem_write=1; end
-                    default: ;
-                endcase
-            end
-            OP_EXT_F: begin
-                case (rs_addr)
-                    EXT_MATCHI: begin valid=1; reg_write=1; use_immediate=1; alu_op=ALU_XOR; match_result=1; end
-                    EXT_IN: if (immediate == 0) begin valid=1; reg_write=1; writeback_sel=WB_EXT; input_select=1; end
-                    EXT_OUT: if (immediate == 0) begin valid=1; io_write=1; end
-                    EXT_HLT: if (rd_addr == 0 && immediate == 0) begin valid=1; halt_request=1; end
-                    default: ;
-                endcase
-            end
+				OP_ADDI: begin
+					 if (instruction[8] == 1'b0) begin
+						  valid         = 1'b1;
+						  reg_write     = 1'b1;
+						  flag_write    = 1'b1;
+						  use_immediate = 1'b1;
+						  alu_op        = ALU_ADD;
+					 end
+				end
+
+				OP_CMPI: begin
+					 if (instruction[8] == 1'b0) begin
+						  valid         = 1'b1;
+						  flag_write    = 1'b1;
+						  use_immediate = 1'b1;
+						  alu_op        = ALU_SUB;
+					 end
+				end
+
+				OP_LD: begin
+					 if (instruction[8] == 1'b0) begin
+						  valid         = 1'b1;
+						  reg_write     = 1'b1;
+						  writeback_sel = WB_EXT;
+					 end
+				end
+
+				OP_ST: begin
+					 if (instruction[8] == 1'b0) begin
+						  valid     = 1'b1;
+						  mem_write = 1'b1;
+					 end
+				end
+
+				OP_MATCHI: begin
+					 if (instruction[8] == 1'b0) begin
+						  valid         = 1'b1;
+						  reg_write     = 1'b1;
+						  use_immediate = 1'b1;
+						  alu_op        = ALU_XOR;
+						  match_result  = 1'b1;
+					 end
+				end
+
+				OP_IN: begin
+					 if (instruction[8:0] == 9'b0) begin
+						  valid         = 1'b1;
+						  reg_write     = 1'b1;
+						  writeback_sel = WB_EXT;
+						  input_select  = 1'b1;
+					 end
+				end
+
+				OP_OUT: begin
+					 if (instruction[8:0] == 9'b0) begin
+						  valid    = 1'b1;
+						  io_write = 1'b1;
+					 end
+				end
+
+				OP_HLT: begin
+					 if (instruction[10:0] == 11'b0) begin
+						  valid        = 1'b1;
+						  halt_request = 1'b1;
+					 end
+				end
             // Unknown opcode is invalid.
             default: ;
         endcase
