@@ -27,7 +27,7 @@ module alu (
     localparam logic [2:0] ALU_OR     = 3'b011;
     localparam logic [2:0] ALU_XOR    = 3'b100;
     localparam logic [2:0] ALU_MATCHI = 3'b101;
-
+   
     logic [8:0] sum9;
 
     // MATCHI intermediate signals
