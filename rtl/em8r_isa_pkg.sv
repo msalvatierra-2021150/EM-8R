@@ -34,6 +34,7 @@ package em8r_isa_pkg;
     localparam logic [4:0] OP_JZ     = 5'b01100;
     localparam logic [4:0] OP_JNZ    = 5'b01101;
     localparam logic [4:0] OP_JC     = 5'b01110;
+    localparam logic [4:0] OP_JNC    = 5'b10101;
 
     // Input / Output and processor control
     localparam logic [4:0] OP_IN     = 5'b01111;
@@ -44,16 +45,18 @@ package em8r_isa_pkg;
     localparam logic [4:0] OP_ADDI   = 5'b10010;
     localparam logic [4:0] OP_CMPI   = 5'b10011;
     localparam logic [4:0] OP_MATCHI = 5'b10100;
+    localparam logic [4:0] OP_MOVI   = 5'b10110;
 
     // =========================================
     // ALU CONTROL SIGNALS (3 bits)
     // =========================================
 
-    localparam logic [2:0] ALU_ADD = 3'b000;
-    localparam logic [2:0] ALU_SUB = 3'b001;
-    localparam logic [2:0] ALU_AND = 3'b010;
-    localparam logic [2:0] ALU_OR  = 3'b011;
-    localparam logic [2:0] ALU_XOR = 3'b100;
+    localparam logic [2:0] ALU_ADD    = 3'b000;
+    localparam logic [2:0] ALU_SUB    = 3'b001;
+    localparam logic [2:0] ALU_AND    = 3'b010;
+    localparam logic [2:0] ALU_OR     = 3'b011;
+    localparam logic [2:0] ALU_XOR    = 3'b100;
+    localparam logic [2:0] ALU_MATCHI = 3'b101;
 
     // =========================================
     // WRITEBACK SELECTOR (2 bits)
@@ -74,8 +77,5 @@ package em8r_isa_pkg;
     localparam logic [2:0] BR_NZ     = 3'b011;
     localparam logic [2:0] BR_C      = 3'b100;
     localparam logic [2:0] BR_NC     = 3'b101;
-	 
-	 localparam logic [4:0] OP_JNC  = 5'b10101;
-	 localparam logic [4:0] OP_MOVI = 5'b10110;
 
 endpackage
