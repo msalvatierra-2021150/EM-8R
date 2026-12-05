@@ -363,7 +363,10 @@ def pass_two(instruction_list, symbol_table):
 def assemble(source):
     symbols, instructions = pass_one(parse_source(source))
     words = [code for _, _, _, code in pass_two(instructions, symbols)]
-    return words + [0] * (256 - len(words))
+
+    halt_word = OPCODES["HLT"] << 11
+
+    return words + [halt_word] * (256 - len(words))
 
 
 def main():
@@ -371,8 +374,8 @@ def main():
     parser.add_argument("source", nargs="?", type=Path,
                         default=Path(__file__).resolve().with_name("program_user.asm"))
     parser.add_argument("output", nargs="?", type=Path,
-                        default=Path(__file__).resolve().parent.parent / "mem" / "program_user.hex",
-                        help="256-word .hex output (default: mem/program_user.hex)")
+                        default=Path(__file__).resolve().parent.parent / "mem" / "program_isa.hex",
+                        help="256-word .hex output (default: mem/program_isa.hex)")
     args = parser.parse_args()
     try:
         source = args.source.read_text(encoding="utf-8-sig")
@@ -384,7 +387,10 @@ def main():
         for address, line_number, instruction, code in machine_codes:
             print(f"{address:02X}        {instruction:<28}{code:04X}")
         words = [code for _, _, _, code in machine_codes]
-        words += [0] * (256 - len(words))
+
+        # Fill unused instruction memory with HLT
+        halt_word = OPCODES["HLT"] << 11
+        words += [halt_word] * (256 - len(words))
         if args.output.resolve() == args.source.resolve():
             raise ValueError("Output must not overwrite the assembly source")
         args.output.parent.mkdir(parents=True, exist_ok=True)

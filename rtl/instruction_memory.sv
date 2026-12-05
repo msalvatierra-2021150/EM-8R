@@ -14,7 +14,7 @@
 // FPGA optimization note: a synchronous ROM interface may be needed
 // later for efficient embedded block-RAM inference.
 module instruction_memory #(
-    parameter INIT_FILE = "mem/program_demo.hex"
+    parameter INIT_FILE = "mem/program_isa.hex"
 ) (
     input  logic [7:0]  addr,
     output logic [15:0] instruction
