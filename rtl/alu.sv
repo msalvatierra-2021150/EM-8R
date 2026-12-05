@@ -1,14 +1,3 @@
-// EM-8R CPU — ALU, version 0.1
-// Purely combinational: no clock and no registers here.
-// Input a and b are unsigned 8-bit bit patterns.
-// Subtraction wraps to 8 bits; carry = 1 means NO borrow.
-// Zero flag = 1 when the result is zero
-
-// Purely combinational: no clock and no registers here.
-// Input a and b are unsigned 8-bit bit patterns.
-// Subtraction wraps to 8 bits; carry = 1 means NO borrow.
-// Zero flag = 1 when the result is zero
-
 
 module alu (
     input  logic [7:0] a,
@@ -27,14 +16,12 @@ module alu (
     localparam logic [2:0] ALU_OR     = 3'b011;
     localparam logic [2:0] ALU_XOR    = 3'b100;
     localparam logic [2:0] ALU_MATCHI = 3'b101;
-   
+
     logic [8:0] sum9;
 
     // MATCHI intermediate signals
     logic [7:0] xnor_result;
     logic [3:0] match_count;
-
-    integer i;
 
     always_comb begin
 
@@ -72,20 +59,18 @@ module alu (
 
             ALU_MATCHI: begin
 
-                // Step 1: Calculate XNOR
+                // Calculate XNOR
                 xnor_result = ~(a ^ b);
 
-                // Step 2: Count matching bits
-                for (i = 0; i < 8; i = i + 1) begin
+                // Count matching bits
+                for (int i = 0; i < 8; i = i + 1) begin
                     match_count =
                         match_count + {3'b000, xnor_result[i]};
                 end
 
-                // Step 3: Return similarity score
+                // Return similarity score
                 result = {4'b0000, match_count};
-
-                // MATCHI carry is cleared
-                carry = 1'b0;
+                carry  = 1'b0;
 
             end
 

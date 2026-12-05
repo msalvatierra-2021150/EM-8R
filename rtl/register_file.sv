@@ -10,7 +10,13 @@ module register_file (
     input  logic [1:0] write_addr,
     input  logic [7:0] write_data,
     output logic [7:0] read_data_a,
-    output logic [7:0] read_data_b
+    output logic [7:0] read_data_b,
+	 
+	 // Register observation outputs
+	output logic [7:0] debug_r0,
+	output logic [7:0] debug_r1,
+	output logic [7:0] debug_r2,
+	output logic [7:0] debug_r3
 );
     logic [7:0] regs [0:3];
 
@@ -29,4 +35,10 @@ module register_file (
     // Independent combinational read ports.
     assign read_data_a = regs[read_addr_a];
     assign read_data_b = regs[read_addr_b];
+	 
+	 // Expose register contents
+	assign debug_r0 = regs[0];
+	assign debug_r1 = regs[1];
+	assign debug_r2 = regs[2];
+	assign debug_r3 = regs[3];
 endmodule

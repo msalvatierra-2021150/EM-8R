@@ -1,0 +1,274 @@
+/*
+WARNING: Do NOT edit the input and output ports in this file in a text
+editor if you plan to continue editing the block that represents it in
+the Block Editor! File corruption is VERY likely to occur.
+*/
+/*
+Copyright (C) 2025  Altera Corporation. All rights reserved.
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and any partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Altera Program License 
+Subscription Agreement, the Altera Quartus Prime License Agreement,
+the Altera IP License Agreement, or other applicable license
+agreement, including, without limitation, that your use is for
+the sole purpose of programming logic devices manufactured by
+Altera and sold by Altera or its authorized distributors.  Please
+refer to the Altera Software License Subscription Agreements 
+on the Quartus Prime software download page.
+*/
+(header "symbol" (version "1.1"))
+(symbol
+	(rect 16 16 256 544)
+	(text "em8r_cpu" (rect 5 0 46 12)(font "Arial" ))
+	(text "inst" (rect 8 512 20 524)(font "Arial" ))
+	(port
+		(pt 0 32)
+		(input)
+		(text "clk" (rect 0 0 10 12)(font "Arial" ))
+		(text "clk" (rect 21 27 31 39)(font "Arial" ))
+		(line (pt 0 32)(pt 16 32)(line_width 1))
+	)
+	(port
+		(pt 0 48)
+		(input)
+		(text "reset" (rect 0 0 20 12)(font "Arial" ))
+		(text "reset" (rect 21 43 41 55)(font "Arial" ))
+		(line (pt 0 48)(pt 16 48)(line_width 1))
+	)
+	(port
+		(pt 0 64)
+		(input)
+		(text "execute_enable" (rect 0 0 61 12)(font "Arial" ))
+		(text "execute_enable" (rect 21 59 82 71)(font "Arial" ))
+		(line (pt 0 64)(pt 16 64)(line_width 1))
+	)
+	(port
+		(pt 0 80)
+		(input)
+		(text "io_in[7..0]" (rect 0 0 37 12)(font "Arial" ))
+		(text "io_in[7..0]" (rect 21 75 58 87)(font "Arial" ))
+		(line (pt 0 80)(pt 16 80)(line_width 3))
+	)
+	(port
+		(pt 240 32)
+		(output)
+		(text "pc[7..0]" (rect 0 0 29 12)(font "Arial" ))
+		(text "pc[7..0]" (rect 190 27 219 39)(font "Arial" ))
+		(line (pt 240 32)(pt 224 32)(line_width 3))
+	)
+	(port
+		(pt 240 48)
+		(output)
+		(text "instruction[15..0]" (rect 0 0 62 12)(font "Arial" ))
+		(text "instruction[15..0]" (rect 157 43 219 55)(font "Arial" ))
+		(line (pt 240 48)(pt 224 48)(line_width 3))
+	)
+	(port
+		(pt 240 64)
+		(output)
+		(text "rd_addr[1..0]" (rect 0 0 50 12)(font "Arial" ))
+		(text "rd_addr[1..0]" (rect 169 59 219 71)(font "Arial" ))
+		(line (pt 240 64)(pt 224 64)(line_width 3))
+	)
+	(port
+		(pt 240 80)
+		(output)
+		(text "rs_addr[1..0]" (rect 0 0 50 12)(font "Arial" ))
+		(text "rs_addr[1..0]" (rect 169 75 219 87)(font "Arial" ))
+		(line (pt 240 80)(pt 224 80)(line_width 3))
+	)
+	(port
+		(pt 240 96)
+		(output)
+		(text "read_data_a[7..0]" (rect 0 0 70 12)(font "Arial" ))
+		(text "read_data_a[7..0]" (rect 149 91 219 103)(font "Arial" ))
+		(line (pt 240 96)(pt 224 96)(line_width 3))
+	)
+	(port
+		(pt 240 112)
+		(output)
+		(text "read_data_b[7..0]" (rect 0 0 70 12)(font "Arial" ))
+		(text "read_data_b[7..0]" (rect 149 107 219 119)(font "Arial" ))
+		(line (pt 240 112)(pt 224 112)(line_width 3))
+	)
+	(port
+		(pt 240 128)
+		(output)
+		(text "alu_result[7..0]" (rect 0 0 57 12)(font "Arial" ))
+		(text "alu_result[7..0]" (rect 162 123 219 135)(font "Arial" ))
+		(line (pt 240 128)(pt 224 128)(line_width 3))
+	)
+	(port
+		(pt 240 144)
+		(output)
+		(text "writeback_data[7..0]" (rect 0 0 79 12)(font "Arial" ))
+		(text "writeback_data[7..0]" (rect 140 139 219 151)(font "Arial" ))
+		(line (pt 240 144)(pt 224 144)(line_width 3))
+	)
+	(port
+		(pt 240 160)
+		(output)
+		(text "alu_zero" (rect 0 0 33 12)(font "Arial" ))
+		(text "alu_zero" (rect 186 155 219 167)(font "Arial" ))
+		(line (pt 240 160)(pt 224 160)(line_width 1))
+	)
+	(port
+		(pt 240 176)
+		(output)
+		(text "alu_carry" (rect 0 0 38 12)(font "Arial" ))
+		(text "alu_carry" (rect 181 171 219 183)(font "Arial" ))
+		(line (pt 240 176)(pt 224 176)(line_width 1))
+	)
+	(port
+		(pt 240 192)
+		(output)
+		(text "alu_negative" (rect 0 0 49 12)(font "Arial" ))
+		(text "alu_negative" (rect 170 187 219 199)(font "Arial" ))
+		(line (pt 240 192)(pt 224 192)(line_width 1))
+	)
+	(port
+		(pt 240 208)
+		(output)
+		(text "valid" (rect 0 0 17 12)(font "Arial" ))
+		(text "valid" (rect 202 203 219 215)(font "Arial" ))
+		(line (pt 240 208)(pt 224 208)(line_width 1))
+	)
+	(port
+		(pt 240 224)
+		(output)
+		(text "reg_write" (rect 0 0 36 12)(font "Arial" ))
+		(text "reg_write" (rect 183 219 219 231)(font "Arial" ))
+		(line (pt 240 224)(pt 224 224)(line_width 1))
+	)
+	(port
+		(pt 240 240)
+		(output)
+		(text "flag_write" (rect 0 0 37 12)(font "Arial" ))
+		(text "flag_write" (rect 182 235 219 247)(font "Arial" ))
+		(line (pt 240 240)(pt 224 240)(line_width 1))
+	)
+	(port
+		(pt 240 256)
+		(output)
+		(text "alu_op[2..0]" (rect 0 0 46 12)(font "Arial" ))
+		(text "alu_op[2..0]" (rect 173 251 219 263)(font "Arial" ))
+		(line (pt 240 256)(pt 224 256)(line_width 3))
+	)
+	(port
+		(pt 240 272)
+		(output)
+		(text "writeback_sel[1..0]" (rect 0 0 71 12)(font "Arial" ))
+		(text "writeback_sel[1..0]" (rect 148 267 219 279)(font "Arial" ))
+		(line (pt 240 272)(pt 224 272)(line_width 3))
+	)
+	(port
+		(pt 240 288)
+		(output)
+		(text "branch_type[2..0]" (rect 0 0 70 12)(font "Arial" ))
+		(text "branch_type[2..0]" (rect 149 283 219 295)(font "Arial" ))
+		(line (pt 240 288)(pt 224 288)(line_width 3))
+	)
+	(port
+		(pt 240 304)
+		(output)
+		(text "branch_addr[7..0]" (rect 0 0 70 12)(font "Arial" ))
+		(text "branch_addr[7..0]" (rect 149 299 219 311)(font "Arial" ))
+		(line (pt 240 304)(pt 224 304)(line_width 3))
+	)
+	(port
+		(pt 240 320)
+		(output)
+		(text "z_flag" (rect 0 0 23 12)(font "Arial" ))
+		(text "z_flag" (rect 196 315 219 327)(font "Arial" ))
+		(line (pt 240 320)(pt 224 320)(line_width 1))
+	)
+	(port
+		(pt 240 336)
+		(output)
+		(text "c_flag" (rect 0 0 24 12)(font "Arial" ))
+		(text "c_flag" (rect 195 331 219 343)(font "Arial" ))
+		(line (pt 240 336)(pt 224 336)(line_width 1))
+	)
+	(port
+		(pt 240 352)
+		(output)
+		(text "n_flag" (rect 0 0 24 12)(font "Arial" ))
+		(text "n_flag" (rect 195 347 219 359)(font "Arial" ))
+		(line (pt 240 352)(pt 224 352)(line_width 1))
+	)
+	(port
+		(pt 240 368)
+		(output)
+		(text "pc_enable" (rect 0 0 40 12)(font "Arial" ))
+		(text "pc_enable" (rect 179 363 219 375)(font "Arial" ))
+		(line (pt 240 368)(pt 224 368)(line_width 1))
+	)
+	(port
+		(pt 240 384)
+		(output)
+		(text "pc_load" (rect 0 0 30 12)(font "Arial" ))
+		(text "pc_load" (rect 189 379 219 391)(font "Arial" ))
+		(line (pt 240 384)(pt 224 384)(line_width 1))
+	)
+	(port
+		(pt 240 400)
+		(output)
+		(text "pc_jump_addr[7..0]" (rect 0 0 77 12)(font "Arial" ))
+		(text "pc_jump_addr[7..0]" (rect 142 395 219 407)(font "Arial" ))
+		(line (pt 240 400)(pt 224 400)(line_width 3))
+	)
+	(port
+		(pt 240 416)
+		(output)
+		(text "io_out[7..0]" (rect 0 0 43 12)(font "Arial" ))
+		(text "io_out[7..0]" (rect 176 411 219 423)(font "Arial" ))
+		(line (pt 240 416)(pt 224 416)(line_width 3))
+	)
+	(port
+		(pt 240 432)
+		(output)
+		(text "halted" (rect 0 0 22 12)(font "Arial" ))
+		(text "halted" (rect 197 427 219 439)(font "Arial" ))
+		(line (pt 240 432)(pt 224 432)(line_width 1))
+	)
+	(port
+		(pt 240 448)
+		(output)
+		(text "debug_r0[7..0]" (rect 0 0 57 12)(font "Arial" ))
+		(text "debug_r0[7..0]" (rect 162 443 219 455)(font "Arial" ))
+		(line (pt 240 448)(pt 224 448)(line_width 3))
+	)
+	(port
+		(pt 240 464)
+		(output)
+		(text "debug_r1[7..0]" (rect 0 0 56 12)(font "Arial" ))
+		(text "debug_r1[7..0]" (rect 163 459 219 471)(font "Arial" ))
+		(line (pt 240 464)(pt 224 464)(line_width 3))
+	)
+	(port
+		(pt 240 480)
+		(output)
+		(text "debug_r2[7..0]" (rect 0 0 57 12)(font "Arial" ))
+		(text "debug_r2[7..0]" (rect 162 475 219 487)(font "Arial" ))
+		(line (pt 240 480)(pt 224 480)(line_width 3))
+	)
+	(port
+		(pt 240 496)
+		(output)
+		(text "debug_r3[7..0]" (rect 0 0 57 12)(font "Arial" ))
+		(text "debug_r3[7..0]" (rect 162 491 219 503)(font "Arial" ))
+		(line (pt 240 496)(pt 224 496)(line_width 3))
+	)
+	(parameter
+		"INIT_FILE"
+		"mem/program_isa.hex"
+		""
+		(type "PARAMETER_STRING")	)
+	(drawing
+		(rectangle (rect 16 16 224 512)(line_width 1))
+	)
+	(annotation_block (parameter)(rect 256 -64 356 16))
+)

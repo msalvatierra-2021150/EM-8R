@@ -27,7 +27,12 @@ module em8r_cpu #(parameter INIT_FILE = "mem/program_isa.hex") (
     output logic [7:0] pc_jump_addr,
     input logic [7:0] io_in,
     output logic [7:0] io_out,
-    output logic halted
+    output logic halted,
+
+	output logic [7:0] debug_r0,
+	output logic [7:0] debug_r1,
+	output logic [7:0] debug_r2,
+	output logic [7:0] debug_r3
 );
     logic halt_request, running;
     assign running = execute_enable && !halted;
@@ -68,7 +73,15 @@ module em8r_cpu #(parameter INIT_FILE = "mem/program_isa.hex") (
         .z_flag(z_flag),
         .c_flag(c_flag),
         .n_flag(n_flag),
-        .io_in(io_in), .io_out(io_out), .halt_request(halt_request)
+        .io_in(io_in), 
+		  .io_out(io_out), 
+		  .halt_request(halt_request),
+		  
+		  // Register observation
+			.debug_r0     (debug_r0),
+			.debug_r1     (debug_r1),
+			.debug_r2     (debug_r2),
+			.debug_r3     (debug_r3)
     );
     branch_control  u_branch (
         .reset(reset),

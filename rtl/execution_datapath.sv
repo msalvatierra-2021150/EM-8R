@@ -31,7 +31,12 @@ module execution_datapath (
     output logic [7:0]  branch_addr,
     input logic [7:0] io_in,
     output logic [7:0] io_out,
-    output logic halt_request
+    output logic halt_request,
+	
+	output logic [7:0] debug_r0,
+	output logic [7:0] debug_r1,
+	output logic [7:0] debug_r2,
+	output logic [7:0] debug_r3
 );
     import em8r_isa_pkg::*;
 
@@ -89,7 +94,13 @@ module execution_datapath (
         .write_addr   (rd_addr),
         .write_data   (writeback_data),
         .read_data_a  (read_data_a),
-        .read_data_b  (read_data_b)
+        .read_data_b  (read_data_b),
+		  
+		   // Register observation
+		 .debug_r0     (debug_r0),
+		 .debug_r1     (debug_r1),
+		 .debug_r2     (debug_r2),
+		 .debug_r3     (debug_r3)
     );
 
     // R-type ISA: operand A = old Rd; operand B = old Rs.
